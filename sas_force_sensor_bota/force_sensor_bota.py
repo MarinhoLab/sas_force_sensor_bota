@@ -10,6 +10,7 @@ see <https://www.gnu.org/licenses/>.
 """
 import os.path
 import pathlib
+from typing import Protocol
 
 import bota_driver
 from ament_index_python.packages import get_package_share_directory
@@ -17,6 +18,29 @@ from geometry_msgs.msg import WrenchStamped
 from rclpy.node import Node
 
 from sas_core import Clock
+
+
+class _BotaDriverInterface(Protocol):
+    """The ``bota_driver.BotaDriver`` methods this node calls.
+
+    bota-driver 1.1.19 re-wraps ``configure``, ``tare``, ``activate``,
+    ``deactivate`` and ``shutdown`` at class level with a ``functools.wraps``
+    decorator, which pyright types as plain functions: every call then reports
+    a missing ``self``. Declaring the driver attribute with this protocol keeps
+    the calls type-checked against the documented signatures.
+    """
+
+    def configure(self) -> bool: ...
+    def tare(self) -> bool: ...
+    def activate(self) -> bool: ...
+    def deactivate(self) -> bool: ...
+    def shutdown(self) -> bool: ...
+    def read_frame(self) -> bota_driver.BotaFrame: ...
+
+
+def _open_bota_driver(configuration_file_path: str) -> _BotaDriverInterface:
+    """Construct the driver, typed as the methods this node calls (see above)."""
+    return bota_driver.BotaDriver(configuration_file_path)
 
 
 class ForceSensorBota(Node):
@@ -49,7 +73,7 @@ class ForceSensorBota(Node):
             qos_profile=1)
 
         self.running = False
-        self.bota_ft_sensor_driver = bota_driver.BotaDriver(configuration_file_path)
+        self.bota_ft_sensor_driver = _open_bota_driver(configuration_file_path)
 
         if not self.bota_ft_sensor_driver.configure():
             raise RuntimeError("Failed to configure driver")
