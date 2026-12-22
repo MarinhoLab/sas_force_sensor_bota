@@ -1,0 +1,30 @@
+services:
+  sas_force_sensor_bota_server_ethercat:
+    image: murilomarinho/sas:jazzy
+    environment:
+      - TIMEOUT=20
+      - DISPLAY
+      - ROS_DOMAIN_ID
+    privileged: true # Needed for raw access to the EtherCAT interface
+    network_mode: host
+    volumes:
+      - ~/.Xauthority:/root/.Xauthority # x server related
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw # x server related
+    command: /bin/bash -c "
+      sudo apt-get update && sudo apt-get upgrade -y
+      && wget https://raw.githubusercontent.com/MarinhoLab/sas_force_sensor_bota/refs/heads/jazzy/docker/install.sh
+      && chmod +x install.sh
+      && . install.sh
+      && source /opt/ros/jazzy/setup.bash
+      && timeout -s INT $$TIMEOUT ros2 launch sas_force_sensor_bota force_sensor_launch.py config_file:=$$(ros2 pkg prefix sas_force_sensor_bota --share)/config/config_ethercat.yaml"
+
+  sas_force_sensor_bota_client:
+    image: murilomarinho/sas:jazzy
+    environment:
+      - TIMEOUT=20
+      - ROS_DOMAIN_ID
+    command: /bin/bash -c "
+      sudo apt-get update
+      && sudo apt-get upgrade -y
+      && source /opt/ros/jazzy/setup.bash
+      && timeout -s INT $$TIMEOUT ros2 run sas_force_sensor_bota sas_force_sensor_client_example_node"
