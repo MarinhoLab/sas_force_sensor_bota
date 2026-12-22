@@ -26,7 +26,9 @@ import types
 import pytest
 import rclpy
 from ament_index_python.packages import get_package_share_directory
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
+from rclpy.utilities import try_shutdown
 from sas_force_sensor_bota.sas_force_sensor_client import ForceSensorClient
 from sas_force_sensor_bota.shared_memory.client import ForceSensorSharedMemoryClient
 
@@ -76,7 +78,7 @@ def bota(monkeypatch):
     yield types.SimpleNamespace(
         node=importlib.import_module("sas_force_sensor_bota.force_sensor_bota"),
         loop=importlib.import_module("sas_force_sensor_bota.force_sensor_communication_loop"))
-    rclpy.try_shutdown()
+    try_shutdown()
 
 
 def init_with(**parameters):
@@ -98,7 +100,10 @@ def test_publishes_the_readings(bota):
         while not client.is_enabled() and time.monotonic() < deadline:
             frame = sensor.read()
             assert frame.force + frame.torque == WRENCH
-            rclpy.spin_once(client_node, timeout_sec=0.01)
+            try:
+                rclpy.spin_once(client_node, timeout_sec=0.01)
+            except (KeyboardInterrupt, ExternalShutdownException):
+                pass
     assert list(client.get_wrench()) == WRENCH
 
     driver, = FakeBotaDriver.created
