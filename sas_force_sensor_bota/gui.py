@@ -93,9 +93,9 @@ class ForceSensorMainWindow(QMainWindow):
         self.force_plot_layout.addWidget(self.plot_fz)
 
         self.torque_plot_layout = QVBoxLayout()
-        self.plot_tx = pg.plot(title="\tau_x")
-        self.plot_ty = pg.plot(title="\tau_y")
-        self.plot_tz = pg.plot(title="\tau_z")
+        self.plot_tx = pg.plot(title="\\tau_x")
+        self.plot_ty = pg.plot(title="\\tau_y")
+        self.plot_tz = pg.plot(title="\\tau_z")
         self.tx_lims = [0,0]
         self.ty_lims = [0,0]
         self.tz_lims = [0,0]

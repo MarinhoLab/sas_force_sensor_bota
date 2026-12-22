@@ -58,6 +58,8 @@ def communication_loop(run):
 
         except Exception as e:
             print('force_sensor_bota::__main__::Error::' + str(e))
+            # The window would go on showing the last reading as if it were current.
+            shared_memory_server.send_shutdown_flag(True)
         except KeyboardInterrupt:
             print('force_sensor_bota::__main__::Info::Shutdown by CTRL+C.')
             shared_memory_server.send_shutdown_flag(True)
