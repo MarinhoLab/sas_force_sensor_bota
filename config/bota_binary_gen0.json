@@ -19,6 +19,7 @@
             }
         },
         "driver_operation_params": {
+            "transform_imu_to_wrench_frame": false,
             "runtime_verbosity": true
         }
     }
