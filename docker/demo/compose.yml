@@ -10,7 +10,7 @@ services:
       - ~/.Xauthority:/root/.Xauthority # x server related
       - /tmp/.X11-unix:/tmp/.X11-unix:rw # x server related
     command: /bin/bash -c "
-      sudo apt-get update && sudo apt-get upgrade -y
+      sudo apt-get update && sudo apt-get upgrade --with-new-pkgs -y
       && wget https://raw.githubusercontent.com/MarinhoLab/sas_force_sensor_bota/refs/heads/jazzy/docker/install.sh
       && chmod +x install.sh
       && . install.sh
@@ -24,6 +24,6 @@ services:
       - ROS_DOMAIN_ID
     command: /bin/bash -c "
       sudo apt-get update
-      && sudo apt-get upgrade -y
+      && sudo apt-get upgrade --with-new-pkgs -y
       && source /opt/ros/jazzy/setup.bash
       && timeout -s INT $$TIMEOUT ros2 run sas_force_sensor_bota sas_force_sensor_client_example_node"
