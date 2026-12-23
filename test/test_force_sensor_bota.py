@@ -29,8 +29,8 @@ from ament_index_python.packages import get_package_share_directory
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.utilities import try_shutdown
+from sas_force_sensor.shared_memory.client import ForceSensorSharedMemoryClient
 from sas_force_sensor_bota.sas_force_sensor_client import ForceSensorClient
-from sas_force_sensor_bota.shared_memory.client import ForceSensorSharedMemoryClient
 
 TIMEOUT = 15.0
 WRENCH = [1.0, -2.0, 3.0, -4.0, 5.0, -6.0]

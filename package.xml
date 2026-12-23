@@ -14,14 +14,13 @@
 
   <depend>geometry_msgs</depend>
   <depend>sas_core</depend>
+  <depend>sas_force_sensor</depend>
 
   <exec_depend>rclpy</exec_depend>
   <exec_depend>ament_index_python</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>python3-numpy</exec_depend>
-  <exec_depend>python3-pyqt6</exec_depend>
-  <exec_depend>python3-pyqtgraph</exec_depend>
 
   <!-- bota_driver (TheRoboticsStudio/bota_driver) is not released and has no
        rosdep key; clone it into the workspace or `pip install bota-driver`

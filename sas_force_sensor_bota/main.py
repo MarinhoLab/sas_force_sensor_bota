@@ -8,8 +8,9 @@ warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Les
 You should have received a copy of the GNU Lesser General Public License along with this program. If not,
 see <https://www.gnu.org/licenses/>.
 """
+from sas_force_sensor.gui import run
+
 from sas_force_sensor_bota.force_sensor_communication_loop import communication_loop
-from sas_force_sensor_bota.gui import run
 
 
 def main():

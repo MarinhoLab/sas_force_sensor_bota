@@ -14,10 +14,10 @@ import multiprocessing.managers as mm
 import time
 
 import rclpy
+from sas_force_sensor.shared_memory.client import ForceSensorSharedMemoryClient
+from sas_force_sensor.shared_memory.server import ForceSensorSharedMemoryServer
 
 from sas_force_sensor_bota.force_sensor_bota import ForceSensorBota
-from sas_force_sensor_bota.shared_memory.client import ForceSensorSharedMemoryClient
-from sas_force_sensor_bota.shared_memory.server import ForceSensorSharedMemoryServer
 
 
 def communication_loop(run):
